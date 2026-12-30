@@ -43,6 +43,22 @@ The CPU was faster on a single small graph. At **4,096 graphs per batch**, CUDA 
 
 ## Open source contributions · 開源貢獻
 
+### [BamBalaam/lojban-toolkit](https://github.com/BamBalaam/lojban-toolkit) · Lojban parser · 邏輯語解析器
+
+[Issue #1](https://github.com/BamBalaam/lojban-toolkit/issues/1) · [PR #6](https://github.com/BamBalaam/lojban-toolkit/pull/6) · [Diff](https://github.com/BamBalaam/lojban-toolkit/pull/6/files) · [Merged into `main` · 已合併](https://github.com/BamBalaam/lojban-toolkit/commit/6eacc070d25c8729632589b73f70b899388fd9ec)
+
+**Fixing sentence boundaries in a PEG grammar**
+
+The parser treated the standalone separator `.i` as a name. I added a negative lookahead to the PEG name rule and updated the Python visitor to return one entry per sentence. The parser now splits `mi klama .i do stali` into `mi klama` and `do stali` while still recognizing names such as `.ian.`.
+
+**Validation** · All 203 tests passed on Python 3.12. I also checked 76 passages with varied whitespace. All 215 sentence entries retained their original order, text and word annotations.
+
+**修正 PEG 語法中的斷句錯誤**
+
+解析器原本會把獨立的分句符號 `.i` 誤認為名稱。我在 PEG 的名稱規則加入負向前瞻（negative lookahead），並修改 Python 語法樹走訪器，讓每個句子各自成為清單中的一筆資料。現在 `mi klama .i do stali` 會正確拆成 `mi klama` 和 `do stali`，也能保留 `.ian.` 這類完整人名。
+
+**驗證結果** · Python 3.12 下的 203 項測試全數通過。我另以 76 段採用不同空白格式的文字驗證斷句，確認 215 筆句子的順序、原文與逐詞標註都保持一致。
+
 ### [google/budoux](https://github.com/google/budoux) · Python documentation · Python 文件
 
 [PR #1633](https://github.com/google/budoux/pull/1633) · [Diff](https://github.com/google/budoux/pull/1633/files) · [Merged into `main` · 已合併](https://github.com/google/budoux/commit/1d19ac395272c2ed1cca70b7f5ecda2d4eadac56)
