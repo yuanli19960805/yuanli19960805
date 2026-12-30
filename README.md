@@ -1,4 +1,8 @@
-## Hi there 👋
+## Open Source Contributions
+
+**Google · BudouX** · [PR #1633](https://github.com/google/budoux/pull/1633) · ✅ Approved & merged
+
+I fixed two Python examples so each can run on its own. The HTML example now loads the Japanese parser explicitly, and the custom model example imports `json` and `budoux`.
 
 <!--
 **yuanli19960805/yuanli19960805** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
