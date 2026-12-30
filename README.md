@@ -11,17 +11,29 @@ The solver issues one command at a time and [reuses the remaining plan](https://
 
 求解器每次只送出一條指令。只有實際盤面符合預測、下一步也通過安全檢查，才沿用剩餘路線。整局模式另以優先規則處理選路、獎勵、升級與購物。
 
-### Research results · 研究成果
+### Research papers · 研究論文
 
-**v10.1.3 · Minimizing worst-case hits · 最小化最壞情況下的受擊次數**  
-[English PDF](https://github.com/yuanli19960805/sidestep-shogun/blob/main/paper/sidestep-shogun-gpu-combat-optimization-v10.1.3-en.pdf) · [繁中 PDF](https://github.com/yuanli19960805/sidestep-shogun/blob/main/paper/sidestep-shogun-gpu-combat-optimization-v10.1.3-zh-TW.pdf)
+#### v10.1.3 · 2026-12-29
+
+**[GPU-Accelerated Combat Strategy Optimization in Stochastic Turn-Based Games](https://github.com/yuanli19960805/sidestep-shogun/blob/main/paper/sidestep-shogun-gpu-combat-optimization-v10.1.3-en.pdf)**  
+*A Mathematical Framework for Conditional Planning and Multi-Objective Parallel Search*
+
+**[基於 GPU 加速的隨機回合制遊戲戰鬥策略最佳化](https://github.com/yuanli19960805/sidestep-shogun/blob/main/paper/sidestep-shogun-gpu-combat-optimization-v10.1.3-zh-TW.pdf)**  
+從條件規劃到多目標平行搜尋的數學架構
 
 When a damage-free win cannot be guaranteed, how does the timing of an observation change the best opening move? I analyzed this question using conditional plans and checked the theoretical results on **729 decision tables** and **443,556 finite graphs**.
 
 當無法保證無傷時，何時得知敵人的下一步，會如何改變最佳起手？我用條件規劃分析這個問題，並以 **729 張決策表**與 **443,556 張有限圖**驗算理論結果。
 
-**v10.0.1 · Batched backward updates on CPU and CUDA · CPU 與 CUDA 圖回推比較**  
-[English PDF](https://github.com/yuanli19960805/sidestep-shogun/blob/main/paper/sidestep-shogun-paper-en.pdf) · [繁中 PDF](https://github.com/yuanli19960805/sidestep-shogun/blob/main/paper/sidestep-shogun-paper-zh-TW.pdf) · [Proofs](https://github.com/yuanli19960805/sidestep-shogun/blob/main/paper/sidestep-shogun-math-supplement-en.pdf) · [數學附錄](https://github.com/yuanli19960805/sidestep-shogun/blob/main/paper/sidestep-shogun-math-supplement-zh-TW.pdf) · [Data & verification script · 資料與驗證程式](https://github.com/yuanli19960805/sidestep-shogun/releases/download/v10.0.1/sidestep-shogun-research-v10.0.1.zip)
+#### v10.0.1 · 2026-12-25
+
+**[GPU-Accelerated Conditional Planning for Damage-Free Combat in Stochastic Turn-Based Games](https://github.com/yuanli19960805/sidestep-shogun/blob/main/paper/sidestep-shogun-paper-en.pdf)**  
+*From CPU Search to CUDA Parallelism Through Mathematical Reformulation*
+
+**[基於 GPU 加速的隨機回合制遊戲無傷戰鬥條件規劃](https://github.com/yuanli19960805/sidestep-shogun/blob/main/paper/sidestep-shogun-paper-zh-TW.pdf)**  
+從 CPU 搜尋到 CUDA 平行求解的數學重構
+
+[Proofs](https://github.com/yuanli19960805/sidestep-shogun/blob/main/paper/sidestep-shogun-math-supplement-en.pdf) · [數學附錄](https://github.com/yuanli19960805/sidestep-shogun/blob/main/paper/sidestep-shogun-math-supplement-zh-TW.pdf) · [Data & verification script · 資料與驗證程式](https://github.com/yuanli19960805/sidestep-shogun/releases/download/v10.0.1/sidestep-shogun-research-v10.0.1.zip)
 
 The CPU was faster on a single small graph. At **4,096 graphs per batch**, CUDA achieved a **13.54× median paired speedup** over the CPU for the same backward update. This benchmark isolates the graph computation and excludes end-to-end gameplay.
 
