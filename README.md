@@ -1,3 +1,34 @@
+## [Sidestep, Shogun! · 將軍，借過！](https://github.com/yuanli19960805/sidestep-shogun)
+
+**CUDA combat planner for Shogun Showdown · 《將軍對決》戰鬥求解器**  
+CUDA C++ · Python · C#  |  [Release v10.1.3](https://github.com/yuanli19960805/sidestep-shogun/releases/tag/v10.1.3) · [Search kernel](https://github.com/yuanli19960805/sidestep-shogun/blob/bfe955989ad76e8b5c63506cb41b3b225ca03061/solver/cuda_search.cu#L5269-L5308) · [Tests](https://github.com/yuanli19960805/sidestep-shogun/tree/main/tests) · [Research papers · 研究論文](https://github.com/yuanli19960805/sidestep-shogun/tree/main/paper)
+
+I built a CUDA planner that evaluates combat routes in parallel up to **12 turns** ahead. Free actions do not count toward the horizon. When a simulated route predicts a hit, the solver tries changing one or two earlier actions before considering consumables.
+
+The solver issues one command at a time and [reuses the remaining plan](https://github.com/yuanli19960805/sidestep-shogun/blob/bfe955989ad76e8b5c63506cb41b3b225ca03061/solver/cuda_search.cu#L4619) only while the observed state matches the prediction and the next action passes safety checks. Full-run mode also handles routing, rewards, upgrades and shops using separate priority rules.
+
+我開發的求解器每次最多向前搜尋 **12 個消耗回合**，由 GPU 平行評估多條戰鬥路線。預測會挨打時，求解器先回到受擊前的盤面，嘗試改一手或兩手，再評估是否值得使用消耗品。
+
+求解器每次只送出一條指令。只有實際盤面符合預測、下一步也通過安全檢查，才沿用剩餘路線。整局模式另以優先規則處理選路、獎勵、升級與購物。
+
+### Research results · 研究成果
+
+**v10.1.3 · Minimizing worst-case hits · 最小化最壞情況下的受擊次數**  
+[English PDF](https://github.com/yuanli19960805/sidestep-shogun/blob/main/paper/sidestep-shogun-gpu-combat-optimization-v10.1.3-en.pdf) · [繁中 PDF](https://github.com/yuanli19960805/sidestep-shogun/blob/main/paper/sidestep-shogun-gpu-combat-optimization-v10.1.3-zh-TW.pdf)
+
+When a damage-free win cannot be guaranteed, how does the timing of an observation change the best opening move? I analyzed this question using conditional plans and checked the theoretical results on **729 decision tables** and **443,556 finite graphs**.
+
+當無法保證無傷時，何時得知敵人的下一步，會如何改變最佳起手？我用條件規劃分析這個問題，並以 **729 張決策表**與 **443,556 張有限圖**驗算理論結果。
+
+**v10.0.1 · Batched backward updates on CPU and CUDA · CPU 與 CUDA 圖回推比較**  
+[English PDF](https://github.com/yuanli19960805/sidestep-shogun/blob/main/paper/sidestep-shogun-paper-en.pdf) · [繁中 PDF](https://github.com/yuanli19960805/sidestep-shogun/blob/main/paper/sidestep-shogun-paper-zh-TW.pdf) · [Proofs](https://github.com/yuanli19960805/sidestep-shogun/blob/main/paper/sidestep-shogun-math-supplement-en.pdf) · [數學附錄](https://github.com/yuanli19960805/sidestep-shogun/blob/main/paper/sidestep-shogun-math-supplement-zh-TW.pdf) · [Data & verification script · 資料與驗證程式](https://github.com/yuanli19960805/sidestep-shogun/releases/download/v10.0.1/sidestep-shogun-research-v10.0.1.zip)
+
+The CPU was faster on a single small graph. At **4,096 graphs per batch**, CUDA achieved a **13.54× median paired speedup** over the CPU for the same backward update. This benchmark isolates the graph computation and excludes end-to-end gameplay.
+
+單張小圖由 CPU 算得更快。批次擴大到 **4,096 張小圖**時，CUDA 執行相同回推運算的配對加速比中位數達 **13.54 倍**。這項測試只量測圖回推，未涵蓋整局遊戲的執行時間。
+
+---
+
 ## Open source contributions · 開源貢獻
 
 ### [google/budoux](https://github.com/google/budoux) · Python documentation · Python 文件
