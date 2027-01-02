@@ -41,39 +41,46 @@ The CPU was faster on a single small graph. At **4,096 graphs per batch**, CUDA 
 
 ---
 
-## Open source contributions · 開源貢獻
+## Selected open source contributions · 精選開源貢獻
 
-### [BamBalaam/lojban-toolkit](https://github.com/BamBalaam/lojban-toolkit) · Lojban parser · 邏輯語解析器
+### BopoMola · 善解輸入法
+**Rust** · [#669](https://github.com/Nanako0129/BopoMola/pull/669) · [#706](https://github.com/Nanako0129/BopoMola/pull/706) · [Shipped in v1.4.1 · 已發布](https://github.com/Nanako0129/BopoMola/pull/669#issuecomment-8303485285)
 
-[Issue #1](https://github.com/BamBalaam/lojban-toolkit/issues/1) · [PR #6](https://github.com/BamBalaam/lojban-toolkit/pull/6) · [Diff](https://github.com/BamBalaam/lojban-toolkit/pull/6/files) · [Merged into `main` · 已合併](https://github.com/BamBalaam/lojban-toolkit/commit/6eacc070d25c8729632589b73f70b899388fd9ec)
+Typing `bearer` and pressing Space in mixed input mode could leave just `ㄐ`. I fixed how the engine recovers English words while keeping the Zhuyin candidate available. I also fixed a dropped 32nd keystroke and made Backspace work across chunk boundaries.
 
-**Fixing sentence boundaries in a PEG grammar**
+中英混打時，輸入 `bearer` 再按空白鍵，原本可能只剩「ㄐ」。我修正了核心的判斷，讓完整英文保留下來，也能按 ↓ 選回注音。接著修復第 32 鍵遺失的問題，並讓退格鍵能跨段刪除。
 
-The parser treated the standalone separator `.i` as a name. I added a negative lookahead to the PEG name rule and updated the Python visitor to return one entry per sentence. The parser now splits `mi klama .i do stali` into `mi klama` and `do stali` while still recognizing names such as `.ian.`.
+### GoogleChromeLabs/jsvu
+**JavaScript** · [Windows installation #192](https://github.com/GoogleChromeLabs/jsvu/pull/192) · [CLI shorthand #185](https://github.com/GoogleChromeLabs/jsvu/pull/185)
 
-**Validation** · All 203 tests passed on Python 3.12. I also checked 76 passages with varied whitespace. All 215 sentence entries retained their original order, text and word annotations.
+I fixed JavaScriptCore installation on 64-bit Windows after WebKit changed its build and archive layout. Offline tests cover both archive formats and check that a missing executable leaves the existing installation intact.
 
-**修正 PEG 語法中的斷句錯誤**
+WebKit 更換建置來源與壓縮檔結構後，我修復了 64 位元 Windows 上的 JavaScriptCore 安裝流程。離線測試涵蓋新舊兩種格式，也確認找不到執行檔時會保留既有安裝。
 
-解析器原本會把獨立的分句符號 `.i` 誤認為名稱。我在 PEG 的名稱規則加入負向前瞻（negative lookahead），並修改 Python 語法樹走訪器，讓每個句子各自成為清單中的一筆資料。現在 `mi klama .i do stali` 會正確拆成 `mi klama` 和 `do stali`，也能保留 `.ian.` 這類完整人名。
+### mulle-sde/mulle-semver
+**Bash · Zsh** · [Range tests #2](https://github.com/mulle-sde/mulle-semver/pull/2) · [Search fix #3](https://github.com/mulle-sde/mulle-semver/pull/3) · [Maintainer verification · 維護者驗證](https://github.com/mulle-sde/mulle-semver/pull/3#pullrequestreview-6590343599)
 
-**驗證結果** · Python 3.12 下的 203 項測試全數通過。我另以 76 段採用不同空白格式的文字驗證斷句，確認 215 筆句子的順序、原文與逐詞標註都保持一致。
+I fixed version selection across disjoint ranges. For `1.2.7 || >=1.2.9 <2.0.0`, the search now finds `1.2.9` even when `1.2.8` falls in the gap and `2.0.0` exceeds the allowed range.
 
-### [google/budoux](https://github.com/google/budoux) · Python documentation · Python 文件
+我修正了不連續版本範圍的搜尋邏輯。現在會先拆開 `||` 的各段條件，再由高到低找出第一個符合的版本，避免漏掉較高的有效版本。
 
-[PR #1633](https://github.com/google/budoux/pull/1633) · [Diff](https://github.com/google/budoux/pull/1633/files) · [Merged into `main` · 已合併](https://github.com/google/budoux/commit/1d19ac395272c2ed1cca70b7f5ecda2d4eadac56)
+### googlefonts/nam-files
+**Python** · [Subset cache fix #35](https://github.com/googlefonts/nam-files/pull/35)
 
-**Removing execution-order dependencies in Python examples**
+Expanding the Duployan font subset changed its cached set from 162 to 389 code points. I isolated the returned sets from the cache and added four regression tests.
 
-The Japanese HTML example raised `NameError` in isolation but silently reused the Thai parser when run in sequence. I initialized the Japanese parser explicitly and added the missing imports to both examples so the HTML and custom model snippets can run independently.
+查詢擴充後的 Duployan 字型子集，原本會讓快取中的碼位從 162 個變成 389 個。我讓查詢結果與快取各自獨立，並補上四個回歸測試。
 
-**Validation** · Ran the examples independently and in sequence on Python 3.11–3.15 against both `main` and the 0.11.0 wheel. All 120 runs passed, including 40 that previously failed.
+<details>
+<summary>More merged contributions · 其他已合併貢獻</summary>
 
-**消除 Python 範例對執行順序的依賴**
+- **Rememorize** · [#60](https://github.com/silverbucket/rememorize/pull/60) · Preserve synced reviews and deletions during Anki re-imports. 重新匯入 Anki 時保留已同步的複習與刪除紀錄。
+- **UniversalConverter** · [#27](https://github.com/ClaudiuHBann/UniversalConverter/pull/27) · Keep rows aligned when separators change during a pending conversion. 轉換途中更改分隔符，結果仍依最新排版對齊。
+- **ShelfSlide** · [#5](https://github.com/bitSheriff/ShelfSlide/pull/5) · [#6](https://github.com/bitSheriff/ShelfSlide/pull/6) · Filter books by reading date and check cover downloads. 依閱讀日期篩選書籍，並提供書封下載檢查。
+- **lojban-toolkit** · [#6](https://github.com/BamBalaam/lojban-toolkit/pull/6) · Fix sentence boundaries in a PEG grammar. 修正 `.i` 的分句判斷，保留 `.ian.` 等人名。
+- **google/budoux** · [#1633](https://github.com/google/budoux/pull/1633) · Make Python documentation examples runnable independently. 修正 Python 文件範例對執行順序的依賴。
 
-單獨執行日文 HTML 範例時，因為未定義 `parser`，程式會拋出 `NameError`。更難察覺的是，依照文件順序執行時，程式雖然不會報錯，卻會沿用上一個範例的泰文解析器來處理日文。我在 HTML 範例中明確載入日文解析器，並補上兩個範例缺少的 `import`，讓 HTML 與自訂模型範例都能獨立執行。
-
-**驗證結果** · 在 Python 3.11–3.15 上，分別使用 `main` 分支與 0.11.0 版 wheel 套件，測試單獨執行及依序執行兩種情境。修改後 120 次執行全數通過，其中 40 次在修改前會失敗。
+</details>
 
 <!--
 **yuanli19960805/yuanli19960805** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
